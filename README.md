@@ -35,6 +35,11 @@ You can also try it without installing by running `python helloworld.py` in the 
 ```shell
 $ python helloworld.py
 Hello, world
+$ python helloworld.py --locale es
+Hola, mundo
 $ python helloworld.py --version
 helloworld 0.1
 ```
+
+Default output is English. Use `--locale <code>` to select a locale explicitly. If a locale or
+message is missing, the runtime falls back to the English text for that string.
