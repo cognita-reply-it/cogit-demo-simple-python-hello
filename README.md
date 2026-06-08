@@ -22,6 +22,8 @@ $ cd python-helloworld/  # Dir containing this repo's root
 $ pip install .
 $ helloworld_in_python
 Hello, world
+$ helloworld_in_python --locale zz
+Hello, world
 $ helloworld_in_python --version
 helloworld 0.1
 $ python
@@ -35,6 +37,11 @@ You can also try it without installing by running `python helloworld.py` in the 
 ```shell
 $ python helloworld.py
 Hello, world
+$ python helloworld.py --locale zz
+Hello, world
 $ python helloworld.py --version
 helloworld 0.1
 ```
+
+Locale selection is explicit with `--locale LOCALE`. The default language is English, and
+unsupported or partially covered locales fall back to English for any missing text.
