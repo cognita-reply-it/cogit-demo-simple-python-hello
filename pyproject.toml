@@ -26,3 +26,9 @@ Repository = "http://github.com/dbarnett/python-helloworld"
 # command-line executables to expose
 [project.scripts]
 helloworld_in_python = "helloworld.main:main"
+
+[tool.setuptools.package-data]
+helloworld = [
+  "VERSION.txt",
+  "locales/*.json",
+]

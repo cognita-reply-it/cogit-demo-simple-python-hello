@@ -8,5 +8,11 @@ with io.open(VERSION_PATH, 'r', encoding='utf-8') as f:
   version = f.read().strip()
 
 setup(
+    package_data = {
+        'helloworld': [
+            'VERSION.txt',
+            'locales/*.json',
+        ],
+    },
     version = version,
 )

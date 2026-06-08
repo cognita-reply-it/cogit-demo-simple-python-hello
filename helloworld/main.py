@@ -1,17 +1,35 @@
 """Top-level implementation of the helloworld program."""
 
 import argparse
+import json
+import pkgutil
 import sys
 
 import helloworld
 
 
 DEFAULT_LOCALE = 'en'
-MESSAGES = {
-        DEFAULT_LOCALE: {
-            'greeting': 'Hello, world',
-        },
-}
+SUPPORTED_LOCALES = (DEFAULT_LOCALE, 'it')
+LOCALE_RESOURCE_TEMPLATE = 'locales/{locale}.json'
+
+
+def load_locale_messages(locale):
+    data = pkgutil.get_data(
+            'helloworld', LOCALE_RESOURCE_TEMPLATE.format(locale=locale))
+    if data is None:
+        return {}
+
+    return json.loads(data.decode('utf-8'))
+
+
+def load_messages(locales=SUPPORTED_LOCALES):
+    return {
+            locale: load_locale_messages(locale)
+            for locale in locales
+    }
+
+
+MESSAGES = load_messages()
 
 parser = argparse.ArgumentParser(
         description='A simple example program to print a friendly greeting.')

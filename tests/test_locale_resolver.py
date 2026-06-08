@@ -18,6 +18,19 @@ class LocaleResolverTests(unittest.TestCase):
                 helloworld_main.resolve_locale(), helloworld_main.DEFAULT_LOCALE)
         self.assertEqual(helloworld_main.get_message('greeting'), 'Hello, world')
 
+    def test_locale_messages_load_from_package_resources(self):
+        self.assertEqual(
+                helloworld_main.load_locale_messages('en')['greeting'],
+                'Hello, world')
+        self.assertEqual(
+                helloworld_main.load_locale_messages('it')['greeting'],
+                'Ciao, mondo')
+
+    def test_packaged_locale_messages_drive_runtime_lookup(self):
+        self.assertEqual(
+                helloworld_main.get_message('greeting', 'it'),
+                'Ciao, mondo')
+
     def test_default_run_stays_english(self):
         result = subprocess.run(
                 [sys.executable, str(REPO_ROOT / 'helloworld.py')],
